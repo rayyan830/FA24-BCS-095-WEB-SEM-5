@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 - Products from my API</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f5f7; color: #111; }
+    header { background: #000; color: #fff; padding: 1rem 1.5rem; font-weight: 800; letter-spacing: .25em; }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+    .info { color: #555; margin-top: 0; }
+    code { background: #e9ecef; padding: .1rem .4rem; border-radius: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+    .grid li { background: #fff; border-radius: 14px; padding: 1.2rem; box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+    .grid h2 { font-size: 1.05rem; margin: .4rem 0; }
+    .tag { font-size: .75rem; background: #eef1ff; color: #1428a0; padding: .15rem .5rem; border-radius: 999px; }
+    .price { font-weight: 700; font-size: 1.1rem; margin: 0; }
+    .status { color: #555; }
+    .status.error { color: #c1121f; }
+  </style>
+</head>
+<body>
+  <header>SAMSUNG</header>
+  <main>
+    <h1>Products loaded from my API</h1>
+    <p class="info">This page calls <code>GET /api/products</code> with <code>fetch()</code> and renders the JSON it gets back.</p>
+    <p class="status" id="status">Loading products&hellip;</p>
+    <ul class="grid" id="product-list"></ul>
+  </main>
+
+  <script>
+    const list = document.getElementById('product-list');
+    const statusText = document.getElementById('status');
+
+    async function loadProducts() {
+      try {
+        const response = await fetch('/api/products');
+        if (!response.ok) throw new Error('Server answered with status ' + response.status);
+        const products = await response.json();
+
+        statusText.textContent = `${products.length} products received (HTTP ${response.status})`;
+        list.innerHTML = products.map(p => `
+          <li>
+            <span class="tag">${p.category}</span>
+            <h2>${p.name}</h2>
+            <p class="price">$${p.price.toLocaleString('en-US')}</p>
+          </li>`).join('');
+      } catch (error) {
+        statusText.textContent = 'Could not load products: ' + error.message;
+        statusText.classList.add('error');
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>

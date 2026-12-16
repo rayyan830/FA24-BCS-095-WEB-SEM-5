@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 3 - Drill 1: Quantity stepper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">SAMSUNG</span>
+    <nav>
+      <a href="stepper.html" class="active">1. Quantity stepper</a>
+      <a href="search.html">2. Live search</a>
+      <a href="email.html">3. Email check</a>
+    </nav>
+  </header>
+  <main>
+    <section class="card">
+      <h1>Drill 1: Quantity stepper</h1>
+      <p class="lead">Galaxy S26 Ultra &middot; choose how many you want.</p>
+      <div class="stepper">
+        <button type="button" id="minus" aria-label="Decrease quantity">&minus;</button>
+        <output id="qty" aria-live="polite">1</output>
+        <button type="button" id="plus" aria-label="Increase quantity">+</button>
+      </div>
+      <p class="note">The quantity never goes below 1 (the &minus; button is disabled at 1).</p>
+    </section>
+  </main>
+  <script src="stepper.js"></script>
+</body>
+</html>

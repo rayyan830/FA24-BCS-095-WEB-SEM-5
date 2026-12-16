@@ -1,0 +1,14 @@
+{
+  "name": "lab-4-first-api",
+  "version": "1.0.0",
+  "description": "Lab 4 - Express server with one route: GET /api/products",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Rayyan Javed (FA24-BCS-095)",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
