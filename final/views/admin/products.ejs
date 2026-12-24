@@ -1,0 +1,25 @@
+<%- include('../partials/header', { title: 'Admin – Products – Samsung Shop' }) %>
+<%- include('../partials/admin-bar') %>
+
+  <main class="container py-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+      <h1 class="h3 fw-bold mb-0">Products (<%= products.length %>)</h1>
+    </div>
+    <div class="table-responsive admin-table">
+      <table class="table align-middle mb-0">
+        <thead><tr><th>Product</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th></tr></thead>
+        <tbody>
+          <% products.forEach(product => { %>
+          <tr>
+            <td><a href="/products/<%= product._id %>"><%= product.name %></a></td>
+            <td><%= product.category %></td>
+            <td class="text-end">$<%= product.price.toFixed(2) %></td>
+            <td class="text-end"><%= product.stock %></td>
+          </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+<%- include('../partials/footer') %>

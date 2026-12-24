@@ -1,0 +1,24 @@
+<%# Admin bar: shown on admin pages, uses the same product-bar look as the shop. Logout only while logged in. %>
+  <section class="product-bar admin-bar">
+    <div class="container py-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <div>
+        <p class="bar-title">Admin panel</p>
+        <% if (isAdmin) { %>
+          <div class="bar-tabs d-flex gap-4 mt-2">
+            <a href="/admin/products">Products</a>
+            <a href="/admin/products/new">Add product</a>
+            <a href="/">View shop</a>
+          </div>
+        <% } %>
+      </div>
+      <% if (isAdmin) { %>
+        <form action="/admin/logout" method="post">
+          <button type="submit" class="btn btn-buy">Logout</button>
+        </form>
+      <% } %>
+    </div>
+  </section>
+  <div class="container mt-3">
+    <% flashSuccess.forEach(msg => { %><div class="alert alert-success" role="status"><%= msg %></div><% }) %>
+    <% flashError.forEach(msg => { %><div class="alert alert-danger" role="alert"><%= msg %></div><% }) %>
+  </div>

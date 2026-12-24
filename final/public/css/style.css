@@ -170,3 +170,11 @@ a { color: inherit; }
 .tag-out { background: #6b7280; }
 .shop-pagination .page-link { color: #111; }
 .shop-pagination .page-item.active .page-link { background: var(--blue); border-color: var(--blue); color: #fff; }
+.admin-bar .bar-tabs a { font-size: .95rem; }
+.admin-card { max-width: 440px; background: #fff; border-radius: 16px; padding: 2rem; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); }
+.admin-table { background: #fff; border-radius: 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, .08); padding: .5rem 1rem; }
+.admin-table th { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; }
+.admin-table a { text-decoration: none; font-weight: 600; }
+.admin-table a:hover { color: var(--blue); }
+.admin-form { max-width: 720px; }
+.admin-form .form-control, .admin-form .form-select { border-radius: 12px; }
