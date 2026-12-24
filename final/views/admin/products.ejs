@@ -4,10 +4,11 @@
   <main class="container py-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
       <h1 class="h3 fw-bold mb-0">Products (<%= products.length %>)</h1>
+      <a href="/admin/products/new" class="btn btn-dark">+ Add a new product</a>
     </div>
     <div class="table-responsive admin-table">
       <table class="table align-middle mb-0">
-        <thead><tr><th>Product</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th></tr></thead>
+        <thead><tr><th>Product</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th><th class="text-end">Actions</th></tr></thead>
         <tbody>
           <% products.forEach(product => { %>
           <tr>
@@ -15,8 +16,19 @@
             <td><%= product.category %></td>
             <td class="text-end">$<%= product.price.toFixed(2) %></td>
             <td class="text-end"><%= product.stock %></td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-2">
+                <a href="/admin/products/<%= product._id %>/edit" class="btn btn-sm btn-outline-dark">Edit</a>
+                <form action="/admin/products/<%= product._id %>/delete" method="post">
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </div>
+            </td>
           </tr>
           <% }) %>
+          <% if (products.length === 0) { %>
+          <tr><td colspan="5" class="text-muted">No products available</td></tr>
+          <% } %>
         </tbody>
       </table>
     </div>
