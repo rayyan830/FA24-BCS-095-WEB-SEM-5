@@ -1,0 +1,47 @@
+<%# Shared header partial: <head>, site header with navigation and promo bar (from Assignment 2) %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= typeof title !== "undefined" ? title : "Samsung Shop – Galaxy phones and watches" %></title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body id="top" class="d-flex flex-column min-vh-100">
+
+  <!-- HEADER (Samsung style): utility links, wordmark, nav, icons. Bootstrap navbar + flex utilities -->
+  <header class="site-header sticky-top bg-white">
+    <div class="container">
+      <div class="util d-none d-md-flex justify-content-end gap-4 pt-2">
+        <a href="#">For Business &#8599;</a>
+        <a href="#">Support</a>
+      </div>
+      <nav class="navbar navbar-expand flex-wrap px-0 py-2">
+        <a class="navbar-brand brand order-1" href="/">SAMSUNG</a>
+        <ul class="navbar-nav main-nav flex-row flex-nowrap order-3 order-lg-2 w-100 w-lg-auto me-lg-auto ms-lg-5 gap-4 mt-1 mt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="/">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#mobile">Mobile</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">TV &amp; AV</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Appliances</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Monitors</a></li>
+          <li class="nav-item"><a class="nav-link" href="/#wearables">Wearables</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Samsung Week</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3 order-2 order-lg-3 ms-auto ms-lg-0">
+          <a class="icon-btn" href="#" aria-label="Search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="Cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a1.5 1.5 0 0 0 1.5 1.2h8.7a1.5 1.5 0 0 0 1.5-1.1L21 8H6"/></svg></a>
+          <a class="icon-btn" href="#" aria-label="Account"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PROMO BAR -->
+  <div class="promo">
+    <div class="container d-flex align-items-center justify-content-between gap-3 py-2">
+      <p class="mb-0 flex-grow-1 text-center">Samsung Week is live! Enjoy exclusive Galaxy deals, trade-in benefits and limited-time offers across Samsung products. <a href="/#products">Shop now &rsaquo;</a></p>
+      <span class="d-none d-sm-inline-flex" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+    </div>
+  </div>
