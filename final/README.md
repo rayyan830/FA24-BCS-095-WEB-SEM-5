@@ -1,82 +1,92 @@
-# Assignment 2 – Samsung Shop (Static, Responsive Pages)
+# Lab Final – Samsung Shop served from Express and MongoDB
 
-**Name:** [Your name]
-**Course:** [Course name and code]
-**Folder:** `assignment-2/`
+**Name:** Rayyan Javed
+**Roll number:** FA24-BCS-095
+**Course:** Web Technologies (CSC336) – Lab Final
 
-## AI use disclosure
-This project was built with help from Claude (an AI assistant), as allowed by my instructor. I reviewed, tested and edited the code myself.
+## My personal numbers
+| Number | Formula | Value |
+|---|---|---|
+| **N** | last two digits of FA24-BCS-095 | **95** |
+| **P** (products seeded) | (N mod 5) + 8 = 0 + 8 | **8** |
+| **S** (products per page) | (N mod 4) + 4 = 3 + 4 | **7** |
+| **L** ("Low stock" below) | (N mod 6) + 2 = 5 + 2 | **7** |
 
-## Reference site
-- **Name:** Samsung
-- **URL:** https://www.samsung.com/
-- **Screenshot:** ![Samsung reference site](screenshots/reference-samsung.png)
+The numbers are worked out in `config.js` from N, so changing N there changes P, S and L.
 
-My site is modeled on Samsung's online store: the header with the SAMSUNG wordmark and nav, the grey promo bar, the full-width product banner, and the product page with a title bar and Buy Now button.
-
-## What I built
-| File | Description |
-|---|---|
-| `index.html` | Homepage with header, promo bar, hero banner, features strip, a grid of 10 product cards (5 phones, 5 watches), chat widget and footer |
-| `product.html` | Product detail page for the Galaxy S26 Ultra: larger image, name, price, description, specs, quantity selector, Add to Cart button, related products |
-| `css/style.css` | Custom styling, media queries and animations on top of Bootstrap |
-| `images/` | Product images |
-| `screenshots/` | Reference screenshot and responsive screenshots |
-
-Every product card links to the same `product.html`, so there is one detail page for the site, as the assignment asks.
-
-There is **no JavaScript**. The cart icon, Add to Cart buttons, Buy Now button, search and chat are visual only.
-
-## Framework: Bootstrap 5.3.3
-Bootstrap is loaded from the jsDelivr CDN (CSS only) and does real layout work:
-
-- **Navbar:** `navbar`, `navbar-brand`, `navbar-nav`, `nav-link`, with `flex-wrap` and `order-*` classes so the links move under the logo on phones.
-- **Product grid:** `row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-4`.
-- **Features strip and footer:** `row-cols-2 row-cols-md-4`.
-- **Product page layout:** `col-12 col-md-6` for the image and details split.
-- **Utilities:** Flexbox classes such as `d-flex`, `justify-content-between`, `gap-*`, plus spacing and text utilities.
-
-The layout uses Flexbox and CSS Grid (the hero uses CSS Grid to place the text on top of the image). There are no tables and no absolute-positioned layouts.
-
-## Responsive behaviour
-| Width | Product grid | Header | Product page |
-|---|---|---|---|
-| ~375px (phone) | 1 column | Logo and icons on row 1, links on row 2 | Image stacked above details |
-| ~768px (tablet) | 2 columns | Logo and icons on row 1, links on row 2 | Image left, details right |
-| 1200px+ (desktop) | 5 columns | Logo, links and icons on one row | Image left, details right |
-
-Custom media queries in `css/style.css` also handle the hero (text moves below the image on phones) and smaller headings.
-
-## Animations (CSS only)
-Page-load animations for the header and hero, scroll-triggered reveals for cards, hover effects on cards, buttons and icons, and a floating chat avatar. They are turned off automatically for users with "reduce motion" enabled.
-
-## Screenshots
-Saved in `screenshots/`:
-
-| Page | Phone (375px) | Tablet (768px) | Desktop (1200px) |
-|---|---|---|---|
-| Homepage | `home-375.png` | `home-768.png` | `home-1200.png` |
-| Product page | `product-375.png` | `product-768.png` | `product-1200.png` |
-
-## Folder structure
-```
-assignment-2/
-├── index.html
-├── product.html
-├── css/
-│   └── style.css
-├── images/
-│   └── (product images)
-├── screenshots/
-│   └── (reference and responsive screenshots)
-├── README.md
-└── (completion PDF)
-```
+## About
+My Assignment 2 Samsung Shop (same header, navigation, footer, colours, Inter font, Bootstrap 5 and product cards) now runs on **Node.js, Express, EJS and MongoDB (Mongoose)**. Products come from the database, the home page has search, category filter, sort and pagination, and there is an admin panel (login with a session) to add, edit and delete products.
 
 ## How to run
-Open `index.html` in a browser. An internet connection is needed for the Bootstrap and Google Fonts links. Click any product to open `product.html`.
+**Needs:** Node.js 18+ and MongoDB running (for example MongoDB Community Server on `mongodb://127.0.0.1:27017`).
 
-## Credits
-- Layout framework: [Bootstrap](https://getbootstrap.com/)
-- Font: [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts
-- Product images, names and the Samsung brand belong to Samsung and are used only for this class project. This is not an official Samsung site, and prices are sample values.
+1. Copy `.env.example` to `.env` and fill in the values:
+
+   | Variable | Meaning | Example |
+   |---|---|---|
+   | `PORT` | port of the server (3000 if not set) | `3000` |
+   | `MONGO_URI` | MongoDB connection string | `mongodb://127.0.0.1:27017/samsung_shop_final` |
+   | `ADMIN_PASSWORD` | password for `/admin/login` | your own password |
+   | `SESSION_SECRET` | secret that signs the session cookie | a long random string |
+
+2. Install, fill the database and start:
+   ```
+   npm install
+   npm run seed
+   npm start
+   ```
+3. Open **http://localhost:3000**. The admin panel is at **http://localhost:3000/admin/login**.
+
+`npm run seed` deletes all products and inserts exactly P = 8, so it can be run again and again without duplicates.
+
+## Routes
+| Method | Route | What it does |
+|---|---|---|
+| GET | `/` | Home page: products from MongoDB with search `q`, `category`, `sort` (`newest`, `price_asc`, `price_desc`) and `page` (S = 7 per page) |
+| GET | `/products/:id` | Product page (findById); invalid or unknown id shows the 404 page |
+| GET | `/admin/login` | Admin login form |
+| POST | `/admin/login` | Checks the password against `ADMIN_PASSWORD`; success sets `req.session.isAdmin`, failure shows the form again with 401 |
+| POST | `/admin/logout` | Destroys the session on the server (admin only) |
+| GET | `/admin` | Redirects to `/admin/products` (admin only) |
+| GET | `/admin/products` | Table of all products with Edit and Delete buttons (admin only) |
+| GET | `/admin/products/new` | Form to add a product (admin only) |
+| POST | `/admin/products` | Creates a product; validation errors show the form again with 422 (admin only) |
+| GET | `/admin/products/:id/edit` | Form to edit a product (admin only) |
+| POST | `/admin/products/:id` | Updates with `findByIdAndUpdate` and `runValidators: true`; errors give 422 (admin only) |
+| POST | `/admin/products/:id/delete` | Deletes a product (admin only) |
+| any | anything else | Catch-all 404 page; unexpected errors show a generic 500 page |
+
+`requireAdmin` (in `middleware/requireAdmin.js`) protects every `/admin` route except the login page. A visitor who is not logged in is redirected to `/admin/login` with the flash message "Please log in first".
+
+## Files I added or changed (inside `final/` only)
+| File | Change |
+|---|---|
+| `app.js` | **new** – Express app: EJS, `express.static`, urlencoded body, httpOnly session cookie, flash, routes, 404 handler and 4-parameter error handler |
+| `db.js` | **new** – Mongoose connection with `MONGO_URI`, prints "Connected to MongoDB" or a clear message and stops |
+| `config.js` | **new** – N, P, S and L from my roll number |
+| `seed.js` | **new** – deletes all products and inserts P = 8 Samsung products |
+| `models/Product.js` | **new** – Product schema (name, price, category, image, description, stock, timestamps) |
+| `routes/shop.js` | **new** – home page (search, filter, sort, pagination) and product page |
+| `routes/admin.js` | **new** – admin login, logout, product list, create, edit and delete |
+| `middleware/requireAdmin.js` | **new** – lets only a logged-in admin through |
+| `views/partials/header.ejs` | **new** – my Assignment 2 header (head, navigation, promo bar) as a partial; Account icon links to the admin login |
+| `views/partials/footer.ejs` | **new** – my Assignment 2 chat widget and footer as a partial |
+| `views/partials/admin-bar.ejs` | **new** – admin bar with links, Logout button (only when logged in) and flash messages |
+| `views/index.ejs` | **new** – converted from `index.html`; cards made by a loop, search form, labels and pagination |
+| `views/product.ejs` | **new** – converted from `product.html`; data from the database |
+| `views/404.ejs`, `views/500.ejs` | **new** – styled error pages |
+| `views/admin/login.ejs`, `views/admin/products.ejs`, `views/admin/form.ejs` | **new** – admin pages in the same layout |
+| `public/css/style.css` | **moved** from `css/` and **changed** – a "LAB FINAL" section added at the end (status pages, search form, stock labels, pagination, admin table and forms) |
+| `public/images/*` | **moved** from `images/` (unchanged) |
+| `index.html`, `product.html` | **removed** – replaced by `views/index.ejs` and `views/product.ejs` |
+| `package.json`, `package-lock.json` | **new** – dependencies and the `start` and `seed` scripts |
+| `.env.example`, `.gitignore` | **new** – placeholder settings; `.env` and `node_modules/` are not committed |
+| `README.md` | **changed** – this file |
+
+## Security notes
+- All text from users and the database is printed with the escaped EJS tag `<%= %>`, so a product named `<script>alert(1)</script>` shows as plain text and does not run.
+- Search text is escaped before it is used in a regular expression, so a search for `(` does not crash the server.
+- The session cookie is `httpOnly`; secrets live only in `.env`.
+
+## AI tools used
+- **Claude** (Anthropic) – used, as allowed in this exam, to help write and test the code. I reviewed the code and can explain every part.
