@@ -2,6 +2,7 @@
 require('dotenv').config({ quiet: true });
 const path = require('path');
 const express = require('express');
+const connectDB = require('./db');
 
 const shopRoutes = require('./routes/shop');
 
@@ -18,4 +19,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 // shop pages
 app.use('/', shopRoutes);
 
-app.listen(PORT, () => console.log(`Samsung Shop running at http://localhost:${PORT}`));
+// connect to MongoDB first, then start listening
+connectDB().then(() => {
+  app.listen(PORT, () => console.log(`Samsung Shop running at http://localhost:${PORT}`));
+});
