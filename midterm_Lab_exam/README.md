@@ -1,82 +1,41 @@
-# Assignment 2 – Samsung Shop (Static, Responsive Pages)
+# Midterm – Upgrade Your E-commerce Navigation, Checkout and Cart
 
 **Name:** [Your name]
-**Course:** [Course name and code]
-**Folder:** `assignment-2/`
+**Roll number:** FA24-BCS-095
 
-## AI use disclosure
-This project was built with help from Claude (an AI assistant), as allowed by my instructor. I reviewed, tested and edited the code myself.
+| Value | Calculation | Result |
+|---|---|---|
+| N | last two digits of the roll number | **95** |
+| BP | 600 + N | **695px** |
+| H | (N x 7) mod 360 | **305** -> `hsl(305, 70%, 45%)` |
+| K | (N mod 3) + 3 | **5** columns |
+| Cart limit | (N mod 4) + 2 | **5** per product |
+| Delivery date range | exam date to exam date + N days | **29 Oct 2026** to **01 Feb 2027** |
 
-## Reference site
-- **Name:** Samsung
-- **URL:** https://www.samsung.com/
-- **Screenshot:** ![Samsung reference site](screenshots/reference-samsung.png)
-
-My site is modeled on Samsung's online store: the header with the SAMSUNG wordmark and nav, the grey promo bar, the full-width product banner, and the product page with a title bar and Buy Now button.
-
-## What I built
-| File | Description |
+## Files changed
+| File | Change |
 |---|---|
-| `index.html` | Homepage with header, promo bar, hero banner, features strip, a grid of 10 product cards (5 phones, 5 watches), chat widget and footer |
-| `product.html` | Product detail page for the Galaxy S26 Ultra: larger image, name, price, description, specs, quantity selector, Add to Cart button, related products |
-| `css/style.css` | Custom styling, media queries and animations on top of Bootstrap |
-| `images/` | Product images |
-| `screenshots/` | Reference screenshot and responsive screenshots |
+| `index.html` | Task 1 mega-menu + hamburger, cart icon now links to checkout and has a badge + mini-cart panel, `script.js` linked; the stray `//` text comments turned into real HTML comments |
+| `product.html` | Task 1 mega-menu + hamburger, cart icon links to `checkout.html` |
+| `checkout.html` | **New** – Task 2 |
+| `css/style.css` | Added MIDTERM section (variables, Task 1, Task 2, Task 3 styles) at the end |
+| `script.js` | **New** – Task 3 |
 
-Every product card links to the same `product.html`, so there is one detail page for the site, as the assignment asks.
+## Task 1 - Mega-menu
+- Added a "Shop by Category" item to the navbar. From 695px up, hovering it or tabbing to it (`:focus-within`) opens a full-width panel with 5 columns (heading + 4 links each). The panel is `position: absolute` under the header, so it does not push content down, and the header has `z-index: 1040` so it sits above the cards, the chat widget and everything else. An invisible `::before` bridge keeps it open while the pointer moves into it.
+- Below 695px the links hide behind a CSS-only hamburger (hidden checkbox + `:checked`) and the same 5 groups become `<details>`/`<summary>` accordions, closed by default, each opening independently.
+- No JavaScript is used.
 
-There is **no JavaScript**. The cart icon, Add to Cart buttons, Buy Now button, search and chat are visual only.
+## Task 2 - Checkout form
+- `checkout.html` (linked from the cart icon) has two fieldsets with legends, every input has a label joined with `for`/`id`.
+- Validation is HTML5 only: `required`, `type="email"`, `minlength`, `pattern="03[0-9]{2}-[0-9]{7}"` for the phone, and `min`/`max` on the date.
+- Errors use `:user-invalid`, so the red border and message appear only after the user interacts.
+- From 695px the fieldsets sit side by side (CSS Grid) with labels in a left column; below that it is one column. The submit button is `w-100` at every size.
 
-## Framework: Bootstrap 5.3.3
-Bootstrap is loaded from the jsDelivr CDN (CSS only) and does real layout work:
+## Task 3 - Cart
+- `script.js` adds the product (name and price read from the card) to an array on "Add to Cart" and shows the count in the cart badge.
+- Clicking the cart icon toggles a mini cart with a Remove button for every item and a total made with `reduce()`.
+- Each product can be added 5 times; then its button becomes "Limit reached" and is disabled until one is removed.
 
-- **Navbar:** `navbar`, `navbar-brand`, `navbar-nav`, `nav-link`, with `flex-wrap` and `order-*` classes so the links move under the logo on phones.
-- **Product grid:** `row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-4`.
-- **Features strip and footer:** `row-cols-2 row-cols-md-4`.
-- **Product page layout:** `col-12 col-md-6` for the image and details split.
-- **Utilities:** Flexbox classes such as `d-flex`, `justify-content-between`, `gap-*`, plus spacing and text utilities.
-
-The layout uses Flexbox and CSS Grid (the hero uses CSS Grid to place the text on top of the image). There are no tables and no absolute-positioned layouts.
-
-## Responsive behaviour
-| Width | Product grid | Header | Product page |
-|---|---|---|---|
-| ~375px (phone) | 1 column | Logo and icons on row 1, links on row 2 | Image stacked above details |
-| ~768px (tablet) | 2 columns | Logo and icons on row 1, links on row 2 | Image left, details right |
-| 1200px+ (desktop) | 5 columns | Logo, links and icons on one row | Image left, details right |
-
-Custom media queries in `css/style.css` also handle the hero (text moves below the image on phones) and smaller headings.
-
-## Animations (CSS only)
-Page-load animations for the header and hero, scroll-triggered reveals for cards, hover effects on cards, buttons and icons, and a floating chat avatar. They are turned off automatically for users with "reduce motion" enabled.
-
-## Screenshots
-Saved in `screenshots/`:
-
-| Page | Phone (375px) | Tablet (768px) | Desktop (1200px) |
-|---|---|---|---|
-| Homepage | `home-375.png` | `home-768.png` | `home-1200.png` |
-| Product page | `product-375.png` | `product-768.png` | `product-1200.png` |
-
-## Folder structure
-```
-assignment-2/
-├── index.html
-├── product.html
-├── css/
-│   └── style.css
-├── images/
-│   └── (product images)
-├── screenshots/
-│   └── (reference and responsive screenshots)
-├── README.md
-└── (completion PDF)
-```
-
-## How to run
-Open `index.html` in a browser. An internet connection is needed for the Bootstrap and Google Fonts links. Click any product to open `product.html`.
-
-## Credits
-- Layout framework: [Bootstrap](https://getbootstrap.com/)
-- Font: [Inter](https://fonts.google.com/specimen/Inter) via Google Fonts
-- Product images, names and the Samsung brand belong to Samsung and are used only for this class project. This is not an official Samsung site, and prices are sample values.
+## AI tools used
+Claude (Anthropic).
