@@ -84,6 +84,7 @@ All the code is in the `final exam/` folder of my semester repository (open a te
 | `package.json`, `package-lock.json` | **new** – dependencies and the `start` and `seed` scripts |
 | `.env.example`, `.gitignore` | **new** – placeholder settings; `.env` and `node_modules/` are not committed |
 | `README.md` | **changed** – this file |
+| `FA24-BCS-095(WEB).pdf` | **removed** – the old Assignment 2 PDF; the only PDF here is `FA24-BCS-095-final.pdf` |
 
 ## Security notes
 - All text from users and the database is printed with the escaped EJS tag `<%= %>`, so a product named `<script>alert(1)</script>` shows as plain text and does not run.
