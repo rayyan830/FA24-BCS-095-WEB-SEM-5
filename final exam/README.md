@@ -71,7 +71,7 @@ All the code is in the `final exam/` folder of my semester repository (open a te
 | `routes/shop.js` | **new** – home page (search, filter, sort, pagination) and product page |
 | `routes/admin.js` | **new** – admin login, logout, product list, create, edit and delete |
 | `middleware/requireAdmin.js` | **new** – lets only a logged-in admin through |
-| `views/partials/header.ejs` | **new** – my Assignment 2 header (head, navigation, promo bar) as a partial; Account icon links to the admin login |
+| `views/partials/header.ejs` | **new** – my Assignment 2 header (head, navigation, promo bar) as a partial; Account icon links to the admin login; Bootstrap and Inter now load from `/vendor/` |
 | `views/partials/footer.ejs` | **new** – my Assignment 2 chat widget and footer as a partial |
 | `views/partials/admin-bar.ejs` | **new** – admin bar with links, Logout button (only when logged in) and flash messages |
 | `views/index.ejs` | **new** – converted from `index.html`; cards made by a loop, search form, labels and pagination |
@@ -80,6 +80,7 @@ All the code is in the `final exam/` folder of my semester repository (open a te
 | `views/admin/login.ejs`, `views/admin/products.ejs`, `views/admin/form.ejs` | **new** – admin pages in the same layout |
 | `public/css/style.css` | **moved** from `css/` and **changed** – a "LAB FINAL" section added at the end (status pages, search form, stock labels, pagination, admin table and forms) |
 | `public/images/*` | **moved** from `images/` (unchanged) |
+| `public/vendor/` | **new** – Bootstrap 5.3.3 CSS and the Inter font files, served from `public/` instead of the CDN |
 | `index.html`, `product.html` | **removed** – replaced by `views/index.ejs` and `views/product.ejs` |
 | `package.json`, `package-lock.json` | **new** – dependencies and the `start` and `seed` scripts |
 | `.env.example`, `.gitignore` | **new** – placeholder settings; `.env` and `node_modules/` are not committed |
