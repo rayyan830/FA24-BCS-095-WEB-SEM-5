@@ -160,3 +160,7 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .product-card, .product-img img, .main-nav .nav-link::after { transition: none; }
 }
+/* ========== LAB FINAL: pages served from Express (same Samsung layout) ========== */
+.empty-msg { padding: 2rem 0; color: #6b7280; }
+.status-page { text-align: center; min-height: 45vh; }
+.status-code { font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: .5rem; }
