@@ -85,6 +85,7 @@ All the code is in the `final exam/` folder of my semester repository (open a te
 | `package.json`, `package-lock.json` | **new** – dependencies and the `start` and `seed` scripts |
 | `.env.example`, `.gitignore` | **new** – placeholder settings; `.env` and `node_modules/` are not committed |
 | `README.md` | **changed** – this file |
+| `FA24-BCS-095-final.pdf` | **new** – name and registration number, screenshots of every task, and the code of every task as text |
 | `FA24-BCS-095(WEB).pdf` | **removed** – the old Assignment 2 PDF; the only PDF here is `FA24-BCS-095-final.pdf` |
 
 ## Security notes
