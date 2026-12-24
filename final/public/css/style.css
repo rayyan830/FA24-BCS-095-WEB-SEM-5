@@ -164,3 +164,9 @@ a { color: inherit; }
 .empty-msg { padding: 2rem 0; color: #6b7280; }
 .status-page { text-align: center; min-height: 45vh; }
 .status-code { font-size: clamp(4rem, 12vw, 7rem); font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: .5rem; }
+.shop-search .form-control, .shop-search .form-select, .shop-search .btn { border-radius: 999px; }
+.tag-stock { position: absolute; top: .75rem; left: .75rem; z-index: 2; font-size: .72rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; color: #fff; }
+.tag-low { background: #e8590c; }
+.tag-out { background: #6b7280; }
+.shop-pagination .page-link { color: #111; }
+.shop-pagination .page-item.active .page-link { background: var(--blue); border-color: var(--blue); color: #fff; }

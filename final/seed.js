@@ -4,6 +4,7 @@ require('dotenv').config({ quiet: true });
 const mongoose = require('mongoose');
 const connectDB = require('./db');
 const Product = require('./models/Product');
+const { P } = require('./config');
 
 // P = (N mod 5) + 8 = (95 mod 5) + 8 = 8
 const products = [
@@ -29,7 +30,7 @@ const products = [
   await connectDB();
   try {
     const removed = await Product.deleteMany({});
-    const inserted = await Product.insertMany(products);
+    const inserted = await Product.insertMany(products.slice(0, P));
     console.log(`Removed ${removed.deletedCount} old products, inserted ${inserted.length} products.`);
   } catch (error) {
     console.error('Seeding failed: ' + error.message);
