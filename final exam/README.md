@@ -18,6 +18,8 @@ The numbers are worked out in `config.js` from N, so changing N there changes P,
 My Assignment 2 Samsung Shop (same header, navigation, footer, colours, Inter font, Bootstrap 5 and product cards) now runs on **Node.js, Express, EJS and MongoDB (Mongoose)**. Products come from the database, the home page has search, category filter, sort and pagination, and there is an admin panel (login with a session) to add, edit and delete products.
 
 ## How to run
+All the code is in the `final exam/` folder of my semester repository (open a terminal in that folder).
+
 **Needs:** Node.js 18+ and MongoDB running (for example MongoDB Community Server on `mongodb://127.0.0.1:27017`).
 
 1. Copy `.env.example` to `.env` and fill in the values:
@@ -58,7 +60,7 @@ My Assignment 2 Samsung Shop (same header, navigation, footer, colours, Inter fo
 
 `requireAdmin` (in `middleware/requireAdmin.js`) protects every `/admin` route except the login page. A visitor who is not logged in is redirected to `/admin/login` with the flash message "Please log in first".
 
-## Files I added or changed (inside `final/` only)
+## Files I added or changed (inside `final exam/` only)
 | File | Change |
 |---|---|
 | `app.js` | **new** – Express app: EJS, `express.static`, urlencoded body, httpOnly session cookie, flash, routes, 404 handler and 4-parameter error handler |
